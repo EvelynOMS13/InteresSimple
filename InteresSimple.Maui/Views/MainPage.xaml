@@ -1,18 +1,23 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:InteresSimple.Maui.ViewModels"
              x:Class="InteresSimple.Maui.Views.MainPage"
              Title="Interes Simple">
 
+    <ContentPage.BindingContext>
+        <viewmodels:MainViewModel/>
+    </ContentPage.BindingContext>
+        
     <VerticalStackLayout
-        Padding="20"
-        Spacing="15">
+        Padding="24"
+        Spacing="12">
         <Border>
             <Grid
                 RowDefinitions="Auto, Auto, Auto, Auto"
                 ColumnDefinitions="Auto, *, Auto"
-                Padding="40"
-                RowSpacing="40"
+                Padding="16"
+                RowSpacing="16"
                 ColumnSpacing="8">
 
                 <Label
@@ -24,6 +29,7 @@
                     Grid.Row="0"
                     Grid.Column="1"
                     Grid.ColumnSpan="2"
+                    Text="{Binding Path=Capital}"
                     BackgroundColor="WhiteSmoke"/>
                 <Label 
                     Grid.Row="1"
@@ -34,6 +40,7 @@
                     Grid.Row="1"
                     Grid.Column="1"
                     Grid.ColumnSpan="2"
+                    Text="{Binding Path=TasaInteres}"
                     BackgroundColor="WhiteSmoke"/>
                 <Label 
                     Grid.Row="2"
@@ -44,6 +51,7 @@
                     Grid.Row="2"
                     Grid.Column="1"
                     Grid.ColumnSpan="2"
+                    Text="{Binding Path=Periodo}"
                     BackgroundColor="WhiteSmoke"/>
             </Grid>
         </Border>
@@ -53,17 +61,20 @@
              Spacing="15">
 
             <Button 
-                Text="Calcular" 
+                Text="Calcular"
+                Command="{Binding Path=CalcularCommand}"
                 WidthRequest="120"/>
 
             <Button 
                 Text="Limpiar" 
-                WidthRequest="120" 
-                TextColor="White"/>
+                Command="{Binding Path=LimpiarCommand}"
+                WidthRequest="120"/>
 
         </HorizontalStackLayout>
 
-        <Border>
+        <Border
+            Grid.Row="2"
+            Grid.Column="0">
             <Grid 
                 RowDefinitions="Auto, Auto, Auto, Auto, Auto, Auto"
                 ColumnDefinitions="*, Auto"
@@ -76,10 +87,24 @@
                     Grid.Column="0" 
                     Text="Importe del interes anual: "/>
                 <Label 
-                    Grid.Row="4" 
+                    Grid.Row="1" 
+                    Grid.Column="0"
+                    FontAttributes="Bold"
+                    HorizontalOptions="Center"
+                    Text="{Binding Path=InteresDelPeriodo}"/>
+                
+                <Label 
+                    Grid.Row="2" 
                     Grid.Column="0"
                     Text="Importe total del prestamo al final del periodo: "/>
+                <Label 
+                    Grid.Row="3" 
+                    Grid.Column="0"
+                    FontAttributes="Bold"
+                    HorizontalOptions="Center"
+                    Text="{Binding Path=ImporteTotal}"/>
             </Grid>
         </Border>
     </VerticalStackLayout>
 </ContentPage>
+    

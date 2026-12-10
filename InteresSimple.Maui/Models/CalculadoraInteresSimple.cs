@@ -9,19 +9,20 @@ namespace InteresSimple.Maui.Models
         public static decimal CalcularInteresDelPeriodo(
             decimal capital, 
             decimal tasaInteres, 
-            int periodos)
+            int periodo)
         {
             decimal tasaEnFraccion = tasaInteres / 100m; 
-            return capital * tasaInteres * periodos;
+            return capital * tasaEnFraccion * periodo;
         }
 
         public static decimal CalcularImporteTotalPagado(
             decimal capital, 
             decimal tasaInteres, 
-            int periodos)
+            int periodo)
         {
-            decimal interes = CalcularInteresDelPeriodo(capital, tasaInteres, periodos);
+            decimal interes = CalcularInteresDelPeriodo(capital, tasaInteres, periodo);
             return capital + interes;
         }
     }
 }
+//maestro si sale XDR es porque mi windows no es latinoamericano por eso no me sale la moneda mexicana
